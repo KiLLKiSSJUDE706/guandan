@@ -2260,7 +2260,7 @@ return rankOptions;
 })();
 
 function tableDecision(v){
-  if(prefs.difficulty!==1)return G.decide(v);
+  if(v.level===0)return G.decide(v);
   const ranked=demoRank(v).sort((a,b)=>b.logit-a.logit);
   const {m}=ranked[0],next=ranked[1],top=ranked.slice(0,3);
   const pass=ranked.find(o=>!o.m);
@@ -2277,7 +2277,8 @@ function tableDecision(v){
     title=left===0?'一手出完':m.b?'用炸弹争牌权':v.top?'跟牌':'领出';
     text='V2 首选'+G.describe(m)+'，'+(left?'出完还剩 '+left+' 张。':'刚好走完。')+'次选是'+G.describe(next.m)+'。';
   }
-  return {m,why:{level:1,model:'V2',title,text,compare:next?top.map(o=>[G.describe(o.m),Math.round(o.logit*100)/100]):[]}};
+  if(v.level===2 && ranked[0].facts?.locked)text+='按公开出牌和贡牌估算，对方很难压住这手。';
+  return {m,why:{level:v.level,model:'V2',title,text,compare:next?top.map(o=>[G.describe(o.m),Math.round(o.logit*100)/100]):[]}};
 }
 function schedule(){
   clearTimeout(botTimer);
@@ -2349,10 +2350,10 @@ $('modal').addEventListener('click',e=>{if(e.target===$('modal'))hideDialog();})
 const descriptions=[
   '三位电脑只看自己的手牌、当前牌面和剩余张数，不记之前出过的牌，偶尔选择次优打法。',
   '三位电脑都使用 V2，经过真人牌谱学习和 10 万副强化训练。只记王、级牌、A 和 K。',
-  '上家和下家记住所有公开出牌及贡牌，残局会判断还有哪些牌能压住自己。队友只记关键大牌。本档沿用原规则策略。'
+  '上家和下家记住所有公开出牌及贡牌，残局会判断还有哪些牌能压住自己。三家都用 V2，队友只记王、级牌、A 和 K。'
 ];
 function chooseDifficulty(){
-  openDialog('difficulty','选择难度',`<p class="intro">切换后从下一手生效，保留本局进度。提示和复盘胜率沿用原算法。所有电脑都看不到别人的暗牌。</p><div class="choose">${diffs.map((d,i)=>`<button data-diff="${i}" class="${prefs.difficulty===i?'on':''}"><span><b>${d}${i===1?" · V2":""}</b><small>${descriptions[i]}</small></span>${icon(prefs.difficulty===i?'check':'right')}</button>`).join('')}</div>`);
+  openDialog('difficulty','选择难度',`<p class="intro">切换后从下一手生效，保留本局进度。提示和复盘胜率沿用原算法。所有电脑都看不到别人的暗牌。</p><div class="choose">${diffs.map((d,i)=>`<button data-diff="${i}" class="${prefs.difficulty===i?'on':''}"><span><b>${d}${i>0?" · V2":""}</b><small>${descriptions[i]}</small></span>${icon(prefs.difficulty===i?'check':'right')}</button>`).join('')}</div>`);
   document.querySelectorAll('[data-diff]').forEach(b=>b.onclick=()=>{
     prefs.difficulty=+b.dataset.diff;header();save();hideDialog();toast('已切换到'+diffs[prefs.difficulty]+'难度');
   });
@@ -2752,7 +2753,7 @@ function replayReason(r,i,f){
   }
   const legacy=!e.why,guess=legacy?R.oldChoice(r,i,f):null;
   const w=e.why||guess.why;
-  const origin=legacy?'旧牌局 · 按现版推演':'实战记录 · '+(w.model==='V2'?'中等 V2':diffs[w.level]+'策略');
+  const origin=legacy?'旧牌局 · 按现版推演':'实战记录 · '+(w.model==='V2'?(w.level===2?'V2 · 全记牌':'V2 · 关键牌'):diffs[w.level]+'策略');
   const heading=legacy?'当时未记录理由，现版倾向'+describe(guess.m):w.title;
   const compare=Array.isArray(w.compare)&&w.compare.length>1?
     '<details class="rpScores"><summary>查看候选评分</summary>'+w.compare.map(([name,s],j)=>'<div><span>'+(j?'备选':'选择')+' · '+safeText(name)+'</span><b>'+safeText(s)+'</b></div>').join('')+'<small>策略分只用于比较这一步的候选，分高优先，不代表胜率。简单档有时随机选择。</small></details>':'';
