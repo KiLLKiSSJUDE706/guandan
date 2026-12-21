@@ -589,6 +589,130 @@ dialog.large{width:min(805px,94vw)}
   .backupBtns button{font-size:13px}
 }
 
+
+/* Finished deals only: event navigation and four reconstructed hands. */
+.rpHint{font-size:13px;color:#bddace;margin:12px 0}
+.rpLink{font-size:13px;gap:3px;color:var(--gold);padding:6px 0}
+.rpLink .icon,.historyEntry .icon{width:14px;height:14px;vertical-align:middle;display:inline}
+.historyEntry{width:100%;text-align:left;line-height:1.5;grid-template-columns:2.1em 2.8em minmax(0,1fr) 5.4em}
+.historyEntry:hover,.historyEntry.focused{background:#f0ca801c;border-radius:8px}
+.historyEntry.skip{opacity:1}
+.historyEntry>span:last-child{white-space:nowrap}
+.decision{scroll-margin-top:75px}
+.tabs button{gap:4px;white-space:nowrap}
+.tabs button .icon{width:15px}
+dialog.replaying{width:min(874px,96vw);max-height:95dvh;--gutter:clamp(10px,2vw,22px)}
+.replaying .resultBanner,.replaying .settlement,.replaying .reviewBottom{display:none}
+.replaying .dialogHead{padding:12px 0 6px}
+.replaying .tabs{margin-top:0}
+.replaying .tabs button{padding-block:9px}
+.rpLayout,.rpTable,.rpInfo{min-width:0}
+.rpLayout{margin-top:12px}
+.rpControls,.rpMove,.rpContext,.rpWhyTitle,.rpToolbar,.rpLegend,.rpScores>div{display:flex;align-items:center;gap:6px}
+.rpControls,.rpToolbar,.rpWhyTitle,.rpScores>div{justify-content:space-between}
+.rpControls button{font-size:14px;min-width:90px;min-height:37px;gap:4px;border-radius:11px;background:#eaf8e90a;border:1px solid #d6eede47;color:#f8f2d8}
+.rpControls button:enabled:hover{background:#eaf8e922}
+.rpControls button:disabled{opacity:.35}
+.rpControls .icon{width:17px}
+#rpPrev .icon{transform:rotate(180deg)}
+#rpIndex{font:600 15px var(--sans);font-variant-numeric:tabular-nums;color:var(--gold)}
+#rpRange{margin:1px 0;display:block;width:100%;height:28px;accent-color:#f6ce7e;cursor:pointer;touch-action:pan-y}
+.rpSummary{background:#041f1e69;border:1px solid #cee6db2b;border-radius:14px;display:grid;grid-template-columns:2fr 3fr;padding:13px 15px;gap:15px}
+#rpAction{align-self:center;min-width:0}
+.rpMove,.rpContext,.rpWhyTitle{flex-wrap:wrap}
+.rpContext,.rpWhyTitle small,.rpScores small{font-size:12px;color:#b0cfc6}
+.rpMove{margin-top:5px;font-size:16px}
+.rpMove small{font-size:12px;color:#ffda8f}
+.rpSummary .smallCards{gap:3px;max-width:100%}
+.rpSummary .smallCard{padding:3px;font-size:13px}
+#rpWhy{border-left:1px solid var(--line);padding-left:15px;font-size:14px;min-height:86px}
+#rpWhy b{color:var(--gold)}
+#rpWhy p{color:#e2ece2;font-size:13px;line-height:1.55;margin:3px 0}
+.rpScores summary{display:list-item;font-size:12px;color:var(--mint);cursor:pointer;padding-top:3px}
+.rpScores>div{padding:3px 0;border-bottom:1px solid var(--line);font-size:13px}
+.rpScores small{display:block;margin-top:4px}
+.rpToolbar{font-size:14px;margin:10px 0 7px}
+.rpToolbar>div{display:flex;padding:3px;background:#001a1a77;border-radius:10px}
+.rpToolbar button{padding:7px 12px;border-radius:8px;color:#bcd5c9;font-size:13px}
+.rpToolbar button[aria-pressed="true"]{background:#32695c;color:#ffedc9;font-weight:bold}
+.rpSeat{display:grid;grid-template-columns:46px minmax(0,1fr);align-items:center;gap:8px;padding:8px 10px;background:#dce4ce09;border:1px solid #d1dcb71c;border-radius:10px;margin-bottom:5px;min-height:55px}
+.rpSeat.active{background:#e0bd6114;border-color:#dfbf72aa}
+.rpSeat>div:first-child{display:flex;flex-direction:column;font-size:14px;text-align:center}
+.rpSeat small,.rpOut{color:#bbd3cb;font-size:12px}
+.rpCards{display:grid;grid-template-columns:repeat(27,minmax(0,1fr));gap:2px;min-width:0;align-items:center}
+.rpOut{grid-column:1/-1}
+.rpCard{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;max-width:30px;height:36px;line-height:1;background:linear-gradient(#fff,#f4eddf);border-radius:4px;color:#14232c;box-shadow:0 1px 2px #0004}
+.rpCard b{font:bold 16px/1.03 Arial,var(--sans)}
+.rpCard i{font:14px/1 "Segoe UI Symbol",Arial,var(--sans)}
+.rpCard.red{color:#ca3031}
+.rpCard.level{background:#c5f7e6}
+.rpCard.flexible{background:#ffda84}
+.rpCard.chosen{transform:translateY(-3px);outline:2px solid #ffa83f;z-index:1;box-shadow:0 3px 0 #ffaf38}
+.rpLegend{justify-content:flex-end;font-size:12px;gap:14px;color:#c9dfd4}
+.rpLegend span:before{content:"";display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px;background:#c5f7e6}
+.rpLegend span:last-child:before{background:#ffda84}
+.rpLegend span:first-child:before{background:transparent;outline:2px solid #ffa83f;outline-offset:-1px}
+@media(max-width:770px){
+ .rpCard{height:31px}.rpCard b{font-size:14px}.rpCard i{font-size:12px}
+ .rpSeat{padding:7px 5px;grid-template-columns:37px minmax(0,1fr);gap:5px}
+ .rpCards{grid-template-columns:repeat(20,minmax(0,1fr));gap:3px 2px}
+}
+@media(max-width:590px){
+ .tabs{gap:0;justify-content:space-between}
+ .tabs button{font-size:13px;padding-inline:1px}
+ .historyEntry{font-size:13px;grid-template-columns:1.7em 2.2em minmax(0,1fr) 5.2em;gap:4px}
+ .rpLayout{margin-top:9px}
+ .rpSummary{display:block;padding:9px 10px}
+ .rpContext,.rpWhyTitle small{font-size:11px}
+ .rpMove{font-size:14px;margin:4px 0}
+ #rpWhy{border:0;border-top:1px solid var(--line);padding:6px 0 0;margin-top:7px;min-height:0;font-size:13px}
+ #rpWhy p{font-size:12px}
+ .rpCards{grid-template-columns:repeat(14,minmax(0,1fr));gap:4px 2px}
+ .rpSeat{margin-bottom:4px;padding:6px 4px;grid-template-columns:35px minmax(0,1fr)}
+ .rpControls button{min-width:78px;font-size:13px}
+ .rpCard{height:30px}
+ .rpSeat>div:first-child{font-size:13px}
+ .rpSeat small{font-size:11px}
+ .rpToolbar{margin:6px 0}
+ .rpToolbar button{padding:6px 9px}
+ .replaying .dialogHead{padding:7px 0 1px}
+ .replaying .dialogHead h2{font-size:17px}
+}
+@media(max-width:360px){
+ .tabs button span,.tabs button .icon{display:none}
+ .rpCard b{font-size:12px}.rpCard i{font-size:11px}.rpCard{height:27px}
+ .rpSeat{grid-template-columns:30px minmax(0,1fr)}
+ .rpSeat small{font-size:10px}
+}
+@media(orientation:landscape) and (max-height:530px){
+ dialog.replaying{width:99vw;max-height:98dvh;--gutter:10px}
+ .replaying .dialogHead{position:static;padding:4px 0}
+ .replaying .dialogHead h2{font-size:15px}
+ .replaying .tabs{position:absolute;top:0;left:24%;right:9%;justify-content:center;gap:14px}
+ .replaying .tabs button{font-size:12px;padding-inline:0}
+ .rpLayout{display:grid;grid-template-columns:minmax(208px,36%) 1fr;gap:10px;margin-top:0}
+ .rpInfo{position:sticky;top:0;align-self:start}
+ .rpControls button{min-height:31px;min-width:61px;font-size:12px;gap:0}
+ #rpIndex{font-size:12px}
+ .rpSummary{display:block;padding:8px}
+ .rpContext{font-size:11px}.rpMove{font-size:13px}
+ #rpWhy{border-left:none;border-top:1px solid var(--line);padding:6px 0 0;margin-top:7px;min-height:0;font-size:13px}
+ #rpWhy p,.rpWhyTitle small{font-size:11px}
+ .rpToolbar{margin:0 0 4px;font-size:12px}
+ .rpToolbar button{padding:5px 10px;font-size:12px}
+ .rpCards{grid-template-columns:repeat(14,minmax(0,1fr));gap:3px 2px}
+ .rpSeat{padding:4px;margin-bottom:3px;grid-template-columns:32px minmax(0,1fr);gap:4px}
+ .rpSeat>div:first-child{font-size:12px}
+ .rpSeat small{font-size:10px}
+ .rpCard{height:clamp(22px,6.7dvh,30px);max-width:32px}
+ .rpCard b{font-size:13px}.rpCard i{font-size:10px}
+ .rpLegend{font-size:10px}
+}
+
+.rpSensitivity{border-radius:10px;background:#8ae7c60c;border:1px solid #90c7b235;padding:9px 12px;line-height:1.65;color:#cae4db}
+.rpSensitivity b{color:var(--mint)}
+.rpSensitivity p{color:var(--gold);margin-top:3px}
+
 </style>
 </head>
 <body>
@@ -838,7 +962,7 @@ function GuanDan() {
     for(let i=1;i<=4;i++)if(h[(p+i)%4].length)return (p+i)%4;
     throw Error('没有可行动的座位');
   }
-  function act(g,m) {
+  function act(g,m,why=null) {
     const p=g.turn,h=g.hands;
     if(g.phase!=='play'||!h[p].length)throw Error('不在出牌阶段');
     if(m) {
@@ -851,6 +975,7 @@ function GuanDan() {
       g.passes++;
     }
     const item={p,m,trick:g.trick,left:h[p].length};
+    if(p!==0&&why)item.why=why;
     g.log.push(item);
     if(g.order.length>=3 || (g.order.length===2 && (g.order[0]^2)===g.order[1])) {
       g.order.push(...[0,1,2,3].filter(i=>!g.order.includes(i)));
@@ -1015,7 +1140,7 @@ function GuanDan() {
     return {gain:m=>initial-cost(full^maskOf(m)),fourKings};
   }
 
-  function evaluate(v) {
+  function evaluate(v,trace=false) {
     const {hand:h,p,L,counts,top,leader,level}=v;
     if(!level)return easyOptions(v);
     let all=moves(h,L);
@@ -1076,6 +1201,7 @@ function GuanDan() {
       const control=locked||outs!==null&&outs<.05;
       const high=b||control||size<=3&&x>=16;
       const gain=plan.gain(m);
+      const facts=trace?{gain,broken,smallSplit,w,closing,locked,control}:null;
       let score=gain+n*.92-x*.38;
       if(!closing){
         score-=broken*26+smallSplit*3.3+w*4;
@@ -1084,7 +1210,9 @@ function GuanDan() {
       if(b)score-=9+b*.85;
       if(!top){
         // Lead into the partner's short suit; don't feed either opponent.
-        if(n===counts[ally]&&n<=3&&!b&&x<=11&&!risk(n))score+=n<=2?19:7;
+        if(n===counts[ally]&&n<=3&&!b&&x<=11&&!risk(n)){
+          score+=n<=2?19:7;if(facts)facts.feed=true;
+        }
         if(!b&&risk(n)&&n<=6&&!control)score-=n<=2?52:n===3?12:5;
         if(n===1&&stats[m.r]===1&&x<=11)score+=1.8;
         if(level===2&&n<=3&&mem.rest[m.r]===0&&counts[ally]!==n)score+=1;
@@ -1102,20 +1230,20 @@ function GuanDan() {
           // matters in the best partition. Use the change in cost, not their union.
           if(!helping){
             if(intact&&ordinary){
-              score+=behind?14:8;
+              score+=behind?14:8;if(facts)facts.loose=true;
               if(!inRun.has(m.r))score=Math.max(score,12-.4*x);
             }else if(intact&&x===16)score+=behind?8:5;
             else if(ordinary&&stats[m.r]===2&&x<=13&&top.v<=11&&gain>=-2){
               // With many cards left, an otherwise idle pair can be split if
               // the spare copy still fits the hand and no cheap singleton wins.
-              if(behind||h.length>=21)score+=9;
+              if(behind||h.length>=21){score+=9;if(facts)facts.spare=true;}
             }
             if(stats[m.r]>=3&&!urgent)score-=5;
             if(x>=17&&!urgent&&top.v<=12&&h.length>10)score-=5;
           }else if(partnerLow&&intact&&x<=13&&(gain>=1||!inRun.has(m.r))){
             // Both partners can shed small singles. Leave a high lead or a
             // partner about to finish alone.
-            score=Math.max(47,score+48);
+            score=Math.max(47,score+48);if(facts)facts.share=true;
           }
         }
       }
@@ -1125,7 +1253,7 @@ function GuanDan() {
         if(b)score-=b*.75;
       }
       if(helping&&counts[ally]===0)score-=120;
-      options.push({m,score});
+      options.push(trace?{m,score,facts}:{m,score});
     }
     if(top){
       let score=0;
@@ -1138,16 +1266,87 @@ function GuanDan() {
     }
     return options.sort((a,b)=>b.score-a.score);
   }
-  function bot(g,difficulty,random=Math.random){
-    const v=view(g,g.turn,difficulty);
-    const a=evaluate(v);
-    if(!v.level && a.length>1 && a[0].score<9999) {
-      const pool=a.slice(0,5).filter(x=>x.score>a[0].score-11);
-      if(random()<.51)return pool[Math.floor(random()*pool.length)].m;
+  // The same one-seat view used to pick the action supplies its explanation.
+  // Keep a compact record, not all hands or the whole option list.
+  function explainBot(v,options,pick,randomPick){
+    const {p,hand,L,top,leader,counts,level}=v;
+    const m=pick.m,f=pick.facts||{},mate=p^2,ally=leader===mate;
+    const legal=options.filter(o=>o.m),second=options.find(o=>o!==pick);
+    const reply=legal[0],alt=reply?.m,other=reply?.facts||{};
+    const count=tallies(hand),risk=counts[leader]||counts[leader^2];
+    let title='',text='';
+    if(!legal.length){
+      title='无牌可压';
+      text='手里没有能压过'+describe(top)+'的合法组合，只能不出。';
+    }else if(m&&m.cards.length===hand.length){
+      title='一手出完';text='这手能把剩下的 '+hand.length+' 张全部打完，优先取得名次。';
+    }else if(randomPick){
+      title='简单档随机选择';text='简单电脑从相近的候选里随机选了“'+describe(m)+'”。评分最高的是“'+describe(options[0].m)+'”。';
+    }else if(!m){
+      const can='可以用'+describe(alt)+'压住。';
+      if(ally){
+        title='让搭档控牌';
+        text=can+(counts[mate]===0?'搭档已经出完，再没人压就轮到自己接风。':counts[mate]<=4?'搭档只剩 '+counts[mate]+' 张，优先让搭档再领一轮。':'现在是搭档的牌最大，策略更倾向于保留接手的牌。');
+      }else if(legal.every(x=>x.m.b)){
+        title='只剩炸弹能压';
+        text='最优先的接法是'+describe(alt)+'。策略给使用炸弹扣了分，选择留到后面争牌权。';
+      }else if(other.broken||other.smallSplit||alt.cards.some(c=>count[rank(c)]>=4&&tallies(alt.cards)[rank(c)]<count[rank(c)])){
+        title='保留组合';
+        text=can+'但这样要拆开'+(other.broken?'炸弹':'原来的同点牌组')+'，留牌的评分更高。';
+      }else if(other.w||alt.cards.some(c=>wild(c,L))){
+        title='保留逢人配';text=can+'这手需要用掉逢人配，策略更愿意把它留给后面的组合。';
+      }else if(other.gain<0){
+        title='保留手牌结构';text=can+'但按电脑的组牌估算，这样会让余牌更难走完。';
+      }else if(alt.v>=16){
+        title='保留大牌';text=can+'电脑把这张大牌留作以后接手，跟牌评分低于不出。';
+      }else{
+        title='主动不出';text=can+'这手的点数、用牌代价和余牌组合合在一起，评分没有超过不出。';
+      }
+    }else if(f.closing){
+      title='争取两手走完';
+      text='打完只剩'+describe(choices(without(hand,m),L)[0])+'。如果拿到下轮牌权，就能一次走完。';
+    }else if(f.share){
+      title='顺走一张散牌';text='搭档出的单张较小，自己手里这张没有同点牌。现在跟上，少留一张散牌。';
+    }else if(f.feed){
+      title='给搭档递牌';text='搭档还剩 '+counts[mate]+' 张，领出同样张数的小牌，给搭档一次接手的机会。';
+    }else if(top&&!ally&&risk<=2&&level){
+      title='拦截对手';text=people[counts[leader]?leader:leader^2]+'只剩 '+risk+' 张，策略大幅降低了不出的评分，优先争回牌权。';
+    }else if(f.loose){
+      title='顺走散张';text='手中只有一张'+ranks[m.r]+'，能压过'+describe(top)+'，也不用拆同点牌组。';
+    }else if(f.spare){
+      title='拆对跟单';text='手里还有不少牌，拆这一对后另一张仍能利用，策略给跟单加了分。';
+    }else if(f.locked){
+      title='争取稳拿牌权';text='根据自己的手牌和公开记录，电脑判断剩下的未知牌里凑不出能压它的组合。';
+    }else if(m.b){
+      title=top?'用炸弹抢牌权':'主动出炸弹';
+      text=(top&&legal.every(x=>x.m.b)?'普通牌接不住。':'')+'尽管用炸弹要扣分，这手在当前可选打法中得分最高。';
+    }else if(!top&&m.cards.length===1&&count[m.r]===1&&m.v<=11){
+      title='先走小单张';text='这张牌没有同点搭档，先处理小散张，保留手中的大牌和同点组合。';
+    }else if(f.gain>0&&level){
+      title='整理余牌';text='按整手组牌的估算，打出'+describe(m)+'后，剩下的 '+(hand.length-m.cards.length)+' 张更容易走完。';
+    }else{
+      title=top?'争取牌权':'选择领出';
+      text='这手可以走掉 '+m.cards.length+' 张。按出牌张数、点数和拆牌代价比较，'+(second?'它在候选中评分最高。':'这是当前唯一的候选打法。');
     }
-    return a[0].m;
+    const comparison=[pick];
+    if(second)comparison.push(second);
+    const pass=options.find(x=>!x.m);
+    if(pass&&!comparison.includes(pass))comparison.push(pass);
+    return {level,title,text,compare:comparison.map(o=>[describe(o.m),Math.round(o.score*100)/100])};
   }
-  return {deck,ranks,suits,rank,suit,types,people,face,levelName,wild,power,val,cardOrder,shuffle,seeded,tallies,without,isBomb,beats,move,describe,moves,choices,levelResult,giving,returning,deal,prepareTrade,tradeOptions,tradeCard,tradeBot,nextPlayer,act,nextDeal,skill,view,memory,evaluate,bot};
+  function decide(v,random=Math.random,record=true){
+    const a=evaluate(v,record);
+    let pick=a[0];
+    if(!v.level&&a.length>1&&pick.score<9999&&random&&random()<.51){
+      const pool=a.slice(0,5).filter(x=>x.score>pick.score-11);
+      pick=pool[Math.floor(random()*pool.length)];
+    }
+    return {m:pick.m,why:record?explainBot(v,a,pick,pick!==a[0]):null};
+  }
+  function bot(g,difficulty,random=Math.random){
+    return decide(view(g,g.turn,difficulty),random,false).m;
+  }
+  return {deck,ranks,suits,rank,suit,types,people,face,levelName,wild,power,val,cardOrder,shuffle,seeded,tallies,without,isBomb,beats,move,describe,moves,choices,levelResult,giving,returning,deal,prepareTrade,tradeOptions,tradeCard,tradeBot,nextPlayer,act,nextDeal,skill,view,memory,evaluate,decide,bot};
 }
 if(typeof module!=='undefined')module.exports=GuanDan();
 </script>
@@ -1156,6 +1355,37 @@ function GuandanReview(G) {
   const {deck,rank,wild,tallies,moves,beats,without,nextPlayer,seeded,shuffle,view,evaluate}=G;
   // Recover the user's own cards at each decision. No other seat's hand or
   // subsequent play is used as input to the rollout policy.
+  // Only available for finished deals. Undo the current and later events by
+  // physical card ID, independent of the bot's limited-information view.
+  // Play indices start at zero. Transfers occupy -trade.length ... -1.
+  function frame(g,i,after=false){
+    if(g.phase!=='end'||!Number.isInteger(i)||i< -g.trade.length||i>=g.log.length)throw Error('回放位置无效');
+    const hands=g.hands.map(h=>h.slice()),cut=i+(after?1:0);
+    for(let k=g.log.length-1;k>=Math.max(0,cut);k--){
+      const e=g.log[k];
+      if(e.m)hands[e.p].push(...e.m.cards);
+    }
+    for(let k=g.trade.length-1;k>=g.trade.length+Math.min(0,cut);k--){
+      const {from,to,c}=g.trade[k],j=hands[to].indexOf(c);
+      if(j<0)throw Error('贡牌记录不完整');
+      hands[to].splice(j,1);hands[from].push(c);
+    }
+    if(i<0){
+      const trade=g.trade[g.trade.length+i];
+      return {hands,trade,p:trade.from,top:null,leader:-1,trick:0};
+    }
+    const e=g.log[i];let top=null,leader=-1;
+    for(let k=i-1;k>=0&&g.log[k].trick===e.trick;k--){
+      if(g.log[k].m){top=g.log[k].m;leader=g.log[k].p;break;}
+    }
+    return {hands,p:e.p,top,leader,trick:e.trick};
+  }
+  function oldChoice(g,i,before){
+    // Re-evaluate with only the acting player's knowledge at that instant.
+    const {hands,top,leader,trick,p}=before;
+    const v=view({L:g.L,hands,top,leader,trick,trade:g.trade,log:g.log.slice(0,i)},p,g.difficulty??1);
+    return G.decide(v,null);
+  }
   function decisions(g) {
     let hand=g.hands[0].concat(...g.log.filter(e=>e.p===0&&e.m).map(e=>e.m.cards));
     hand.sort((a,b)=>a-b);
@@ -1198,9 +1428,19 @@ function GuandanReview(G) {
   }
   // A reduced policy makes a large paired sample practical on a phone.
   // Each seat is allowed to respond only from its own legal moves.
-  function plan(h,L) {
-    const a=moves(h,L), count=tallies(h);
-    const list=[];
+  function plan(h,L,reserve=false) {
+    let a=moves(h,L);
+    const count=tallies(h),list=[];
+    // In the control-preserving rollout use duplicate ranks outside an
+    // existing straight flush, so adjacent pairs can coexist with it.
+    let keep=null;
+    if(reserve){
+      const flush=a.filter(m=>m.t==='flush').sort((x,y)=>y.v-x.v)[0];
+      if(flush){
+        keep=new Set(flush.cards);
+        a=moves(h.slice().sort((x,y)=>Number(keep.has(x))-Number(keep.has(y))),L);
+      }
+    }
     for(const m of a) {
       const n=m.cards.length;
       let cost=0;
@@ -1214,11 +1454,20 @@ function GuandanReview(G) {
         }
       }
       const score=n*1.93-m.v*.52-cost-(m.b?21+m.b:0);
-      list.push({m,score});
+      let extra=0,closing=false;
+      if(reserve){
+        if(keep&&!m.b&&m.cards.some(c=>keep.has(c)))extra-=28;
+        if(m.t==='pairs'||m.t==='plate')extra+=5;
+        if(m.t==='two'&&m.v===16)extra+=2;
+        if(h.length<=12&&n<h.length&&(m.b||m.v>=14)){
+          closing=G.choices(without(h,m),L).length>0;
+        }
+      }
+      list.push({m,score:score+extra,closing});
     }
     return list;
   }
-  function response(a,h,p,leader,top) {
+  function response(a,h,p,leader,top,reserve=false) {
     const mine=h[p].length, other=Math.min(h[(p+1)%4].length||99,h[(p+3)%4].length||99);
     const mate=h[p^2].length;
     let best=null, max=top?(leader===(p^2)?(mate<=5?70:12):(other<=4?-45:other<8||mine<6?-17:-7)):-Infinity;
@@ -1232,11 +1481,21 @@ function GuandanReview(G) {
         if(n===other && other<=5)s-=9;
         if(n===mate && mate<=5 && m.v<=11)s+=9;
       }else if(other<=4)s+=.75*m.v;
+      if(reserve){
+        if(x.closing)s+=m.b?50:27;
+        if(!top&&n<=2&&other===n&&!m.b&&m.v<16)s-=19;
+        if(top&&leader!==(p^2)){
+          if(m.b){
+            if(other<=3||mine<=8)s+=22;
+            else if(mine>11)s-=9;
+          }else if(n<=2&&m.v>=14)s+=7;
+        }
+      }
       if(s>max){max=s;best=m;}
     }
     return best;
   }
-  function rollout(d,world,first,cache) {
+  function rollout(d,world,first,cache,reserve=false) {
     const h=world.slice(),L=d.v.L;
     let leader=d.v.leader, top=d.v.top, passes=d.passes, p=0, m=first;
     let alive=4-d.order.length;
@@ -1258,10 +1517,10 @@ function GuandanReview(G) {
         passes=0;top=null;leader=-1;
       }else p=nextPlayer(h,p);
       if(!plans[p]){
-        if(h[p]===world[p]) plans[p]=cache[p]||(cache[p]=plan(h[p],L));
-        else plans[p]=plan(h[p],L);
+        if(h[p]===world[p]) plans[p]=cache[p]||(cache[p]=plan(h[p],L,reserve));
+        else plans[p]=plan(h[p],L,reserve);
       }
-      m=response(plans[p],h,p,leader,top);
+      m=response(plans[p],h,p,leader,top,reserve);
     }
     throw Error('模拟没有结束');
   }
@@ -1291,17 +1550,31 @@ function GuandanReview(G) {
     }
     const choice=candidates.sort((a,b)=>b.wins-a.wins)[0].m;
     let wins=0,alt=0,changed=0;
+    const testControl=!!choice?.b!==!!actual?.b;
+    let reserveWins=0,reserveAlt=0,reserveChanged=0;
     // The comparison uses new worlds, separate from those used to pick the alternative.
     for(let i=0;i<samples;i++) {
       const h=sample(),cache=[];
       const x=rollout(d,h,actual,cache), y=rollout(d,h,choice,cache);
       wins+=x;alt+=y;changed+=Math.abs(x-y);
+      if(testControl){
+        const paired=[];
+        const u=rollout(d,h,actual,paired,true),w=rollout(d,h,choice,paired,true);
+        reserveWins+=u;reserveAlt+=w;reserveChanged+=Math.abs(u-w);
+      }
     }
-    const delta=(alt-wins)/samples;
-    const error=Math.sqrt(Math.max(0,(changed/samples-delta*delta)/(samples-1)));
-    const rate=x=>Math.round(100*x/samples);
-    return {...row,choice,before:rate(alt),after:rate(wins),drop:rate(alt)-rate(wins),samples,
-      strong:delta>=.10 && delta>1.96*error};
+    function compare(w,a,c){
+      const delta=(a-w)/samples;
+      const error=Math.sqrt(Math.max(0,(c/samples-delta*delta)/(samples-1)));
+      const rate=x=>Math.round(100*x/samples);
+      return {before:rate(a),after:rate(w),strong:delta>=.10&&delta>1.96*error};
+    }
+    const base=compare(wins,alt,changed);
+    const reserve=testControl?compare(reserveWins,reserveAlt,reserveChanged):null;
+    const diff=reserve?Math.abs((alt-wins)-(reserveAlt-reserveWins))/samples:0;
+    const uncertain=!!reserve&&(diff>=.15||base.strong!==reserve.strong);
+    return {...row,choice,...base,drop:base.before-base.after,samples,reserve,uncertain,
+      strong:base.strong&&!uncertain&&(!reserve||reserve.strong)};
   }
   function review(g,progress=()=>{}) {
     const ds=decisions(g);
@@ -1311,7 +1584,7 @@ function GuandanReview(G) {
       progress(i+1,ds.length,row);return row;
     });
   }
-  return {decisions,analyze,review,rollout,sampler};
+  return {decisions,analyze,review,rollout,sampler,frame,oldChoice,plan,response};
 }
 if(typeof module!=='undefined')module.exports=GuandanReview(require('./engine.js'));
 
@@ -1840,13 +2113,13 @@ $('play').onclick=()=>{
   openDialog('choice','选择出牌方式','<p class="intro">逢人配可以组成以下牌型</p><div class="choose">'+opts.map((m,i)=>'<button data-option="'+i+'">'+describe(m)+icon('right')+'</button>').join('')+'</div>');
   document.querySelectorAll('[data-option]').forEach(b=>b.onclick=()=>{hideDialog(false);commit(opts[+b.dataset.option]);});
 };
-function commit(value){
+function commit(value,why=null){
   clearTimeout(botTimer);toast('');
   const trade=g.phase!=='play',who=g.turn;
   if(!who||trade)drag=null;
   const pastTop=g.top, lastTrick=g.trick;
   if(trade)G.tradeCard(g,value);
-  else G.act(g,value);
+  else G.act(g,value,why);
   if(!who||trade){selected=[];hintIndex=0;syncGroups();}
   delayClear=false;
   tone(trade?'play':!value?'pass':value.b?'bomb':'play');
@@ -1873,12 +2146,20 @@ function schedule(){
   if(delayClear){delayClear=false;render();}
   if(g.turn===0)return;
   const delay=(g.phase==='play'?[1550,930,300]:[1250,880,460])[prefs.speed];
-  botTimer=setTimeout(()=>{if(!modalName&&g.turn>0)commit(g.phase==='play'?G.bot(g,prefs.difficulty):G.tradeBot(g));},delay);
+  botTimer=setTimeout(()=>{
+    if(modalName||g.turn<=0)return;
+    if(g.phase!=='play'){commit(G.tradeBot(g));return;}
+    const {m,why}=G.decide(G.view(g,g.turn,prefs.difficulty));
+    commit(m,why);
+  },delay);
 }
 function fastFinish(){
   if(!g.order.includes(0))return;
   clearTimeout(botTimer);
-  while(g.phase==='play')G.act(g,G.bot(g,prefs.difficulty));
+  while(g.phase==='play'){
+    const {m,why}=G.decide(G.view(g,g.turn,prefs.difficulty));
+    G.act(g,m,why);
+  }
   finish();
 }
 function finish(){
@@ -2188,12 +2469,12 @@ function rules(){
     <h3>代币模式</h3><p>个人初始余额 5,000 枚，每周一补给 1,000 枚。三位电脑拥有无限储备，每局与个人投入相同。以每人投入的 10% 为一份，四舍五入，最少 1 枚。双上、头三、头末时，胜方每人分别赢 3、2、1 份，负方每人各付同样数量。头末时，末游也随本队获胜。</p>
     <p>${coinRules}例如同一副有两次大炸弹，按 4 倍结算。下一副的倍数恢复为 1。每副只转移桌上的代币，四人总数保持不变。</p><p>${debtRule}个人余额按“过 A 后桌上代币减去本局投入”增减一次。电脑的余额不影响开局。练习模式独立存档，代币只作练习计分。</p>
     <h3>手动理牌</h3><p>选两张或更多手牌，点“成组”锁定到最左侧。可以锁多组，新组排在前面。点组内任意一张就能整组选中，再点“拆组”恢复单张选择。选中多组或加上散牌后点“成组”，可以合并。</p><p>可以先把未凑齐的牌锁在一起，出牌时仍需符合牌型规则。按花色或点数排序只影响散牌，提示也会保留组合。横竖屏切换或刷新后组合仍在，下一局自动清空。</p>
-    <h3>练习操作</h3><p>点选或横向滑动选牌，理牌切换点数与花色。连续点提示可切换备选打法，提示不会替你出牌。没有倒计时，也没有记牌器。牌局结束才会开放出牌历史和模拟分析。</p>
+    <h3>练习操作</h3><p>点选或横向滑动选牌，理牌切换点数与花色。连续点提示可切换备选打法，提示不会替你出牌。没有倒计时，也没有记牌器。牌局结束才会开放出牌历史和模拟分析。点击“全部出牌”中的任意一步可查看四家行动前后的手牌和电脑选择依据。</p>
     </div>`,true);
 }
 function archive(){
   if(!records.length){
-    openDialog('archive','牌局复盘','<div class="empty">'+icon('history')+'<b>还没有打完的牌局</b><p>本副结束后，可以查看四家的出牌历史、胜率变化和备选打法。</p></div><button id="continue" class="primary wide">回到牌桌</button>');
+    openDialog('archive','牌局复盘','<div class="empty">'+icon('history')+'<b>还没有打完的牌局</b><p>本副结束后，可以逐步回看四家手牌、电脑选择依据和你的备选打法。</p></div><button id="continue" class="primary wide">回到牌桌</button>');
     $('continue').onclick=()=>hideDialog();return;
   }
   openDialog('archive','牌局复盘',`<p class="intro">最近完成的 ${records.length} 副 · 仅保存在本浏览器</p><div class="choose archive">${records.map(({g:r},i)=>`<button data-rec="${i}"><span><b>${dealLabel(r)} · 打 ${ranks[r.L]}</b><small>${new Date(r.finished).toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})}　${diffs[r.difficulty]}${r.tokens?.settlement?' · 代币 '+signed(r.tokens.settlement.delta[0]):''}</small></span><span class="${r.result.win?'lose':'win'}">${team(r.result.win)}${r.result.success?'过 A':'获胜'}</span>${icon('right')}</button>`).join('')}</div>`);
@@ -2242,35 +2523,46 @@ function explain(row,L){
 }
 function reviewRow(r,L,open){
   const better=r.strong;
-  const desc=r.forced?(r.actual?'一手出完':'无牌可压'):better?'低 '+r.drop+' 个百分点':r.drop>0?'差距较小':'实战不差于备选';
-  const marker=r.strong?'<span class="alert">明显下降</span>':'';
-  return `<details class="decision ${r.strong?'strong':''}" ${open?'open':''}>
+  const desc=r.forced?(r.actual?'一手出完':'无牌可压'):r.uncertain?'取决于后续打法':better&&r.reserve?'两种模拟均偏低':better?'模拟低 '+r.drop+' 个百分点':r.drop>0?'差距较小':'实战不差于备选';
+  const marker=r.strong?'<span class="alert">模拟偏低</span>':'';
+  const sensitivity=r.reserve?`<div class="rpSensitivity"><b>换一种后续打法</b>
+    <div>若四家都更重视保留同花顺、用大牌接手，再找机会打出三连对或钢板，实战为 <b>${r.reserve.after}%</b>，备选为 <b>${r.reserve.before}%</b>。</div>
+    <p>${r.uncertain?'两种模拟的差异较大，这一步不判为明显下降。':'两种打法均为模拟。是否该现在用炸，还要看对手余牌和后续牌权。'}</p></div>`:'';
+  return `<details data-row="${r.i}" class="decision ${r.strong?'strong':''}" ${open?'open':''}>
   <summary><b>第 ${r.step} 手</b><span>${describe(r.actual)}</span><em>${r.goal}</em>${marker}<strong class="${r.strong?'lose':''}">${desc}</strong>${icon('down')}</summary>
   <div class="analysis">
   <div class="contextLine">全桌第 ${r.i+1} 步 · ${r.top?people[r.leader]+'出 '+describe(r.top):'由你领出'}${r.top?smallCards(r.top.cards,L):''}</div>
-  <div class="compare"><div><div class="row"><b>实战后</b><strong>${r.forced?'':r.after+'%'}</strong></div>${actionText(r.actual,L)}</div>
+  <div class="compare"><div><div class="row"><b>实战模拟</b><strong>${r.forced?'':r.after+'%'}</strong></div>${actionText(r.actual,L)}</div>
   ${r.forced?'':`<div class="${better?'best':''}"><div class="row"><b>${better?'建议打法':'备选'}</b><strong>${r.before}%</strong></div>${actionText(r.choice,L)}</div>`}</div>
+  ${sensitivity}
   ${better?'<p class="reason">'+explain(r,L)+'</p>':''}
+  <button class="rpLink" data-replay="${r.i}">查看这一步四家手牌 ${icon('right')}</button>
   <div class="snapshot">当时手牌 · ${r.hand.length} 张 ${smallCards(sorted(r.hand,L),L)}</div></div></details>`;
 }
 function historyHTML(r){
   let last=-1;
-  return (r.notes.length?'<div class="historyHeader">'+r.kind+' · '+r.notes.join('，')+'</div>':'')+
+  return '<p class="rpHint">点任一步查看四家手牌和电脑的出牌依据。</p>'+
+    (r.notes.length?'<div class="historyHeader">'+r.kind+' · '+r.notes.join('，')+'</div>':'')+
+    r.trade.map((t,i)=>'<button class="rpLink" data-replay="'+(i-r.trade.length)+'">'+people[t.from]+t.action+'给'+people[t.to]+smallCards([t.c],r.L)+icon('right')+'</button>').join('')+
     r.log.map((e,i)=>{
       const label=last===e.trick?'':'<div class="historyHeader">第 '+e.trick+' 轮</div>';
       last=e.trick;
-      return label+`<div class="historyEntry ${!e.m?'skip':''}"><em>${i+1}</em><b class="${e.p%2?'lose':'win'}">${people[e.p]}</b><div>${actionText(e.m,r.L)}${e.wind!=null?' · '+people[e.wind]+'接风':''}</div><span>${!e.left?placeName(r.order,e.p):'余 '+e.left+' 张'}</span></div>`;
+      return label+`<button data-replay="${i}" class="historyEntry ${!e.m?'skip':''}"><em>${i+1}</em><b class="${e.p%2?'lose':'win'}">${people[e.p]}</b><div>${actionText(e.m,r.L)}${e.wind!=null?' · '+people[e.wind]+'接风':''}</div><span>${!e.left?placeName(r.order,e.p):'余 '+e.left+' 张'} ${icon('right')}</span></button>`;
     }).join('');
 }
+const reviewVersion=2;
 function analyzeRecord(rec){
-  if(rec.rows||pending===rec)return;
+  if(rec.rows&&rec.reviewVersion===reviewVersion||pending===rec)return;
   if(worker)worker.terminate();
   pending=rec;
   function receive(msg){
     if(rec!==pending)return;
     if(msg.done){
-      rec.rows=msg.done;pending=null;if(worker)worker.terminate();worker=null;save();
-      if(displayRecord===rec&&modalName==='review'&&reviewTab===0)reviewContent();
+      rec.rows=msg.done;rec.reviewVersion=reviewVersion;pending=null;if(worker)worker.terminate();worker=null;save();
+      if(displayRecord===rec&&modalName==='review'){
+        if(reviewTab===0)reviewContent();
+        else if(reviewTab===2&&rec.g.log[replayIndex]?.p===0)updateReplay(replayIndex);
+      }
     }else if(displayRecord===rec&&$('progress'))$('progress').textContent='正在模拟第 '+msg.n+' / '+msg.total+' 手…';
   }
   function fallback(){
@@ -2293,21 +2585,122 @@ function analyzeRecord(rec){
     worker.onmessage=e=>receive(e.data);worker.onerror=fallback;worker.postMessage(rec.g);
   }catch{fallback();}
 }
+let replayIndex=0,replayAfter=false;
+function replayCards(hand,L,mark){
+  return sorted(hand,L).map(c=>{
+    const r=rank(c),s=suit(c);
+    const label=face(c)+(wild(c,L)?' 逢人配':r===L?' 级牌':'')+(mark.includes(c)?' 本步打出或交换':'');
+    const value=r>=15?'<b>'+(r===16?'大':'小')+'</b><i>王</i>':'<b>'+ranks[r]+'</b><i>'+G.suits[s]+'</i>';
+    return '<span role="img" aria-label="'+label+'" title="'+label+'" class="rpCard'+(r===16||r<15&&s%2?' red':'')+(r===L?' level':'')+(wild(c,L)?' flexible':'')+(mark.includes(c)?' chosen':'')+'">'+value+'</span>';
+  }).join('');
+}
+const safeText=value=>String(value??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+function replayReason(r,i,f){
+  const {p,trade,hands}=f;
+  if(trade){
+    const giving=trade.action==='进贡';
+    const mustLow=!giving&&!hands[p].some(c=>G.val(c,r.L)<=10);
+    const rule=giving?'进贡需选除逢人配外最大的牌。':mustLow?'没有符合条件的还贡牌，按规则还最小牌。':'还贡可选不超过 10 的非级牌。';
+    const ai=p&&!giving&&!mustLow?'电脑优先还同点张数少的牌，张数相同时先还小牌。':'';
+    return '<b>贡牌规则</b><p>'+rule+ai+'</p>';
+  }
+  const e=r.log[i];
+  if(p===0){
+    const row=displayRecord.reviewVersion===reviewVersion&&displayRecord.rows?.find(a=>a.i===i);
+    if(!row)return '<b>你的选择</b><p>胜率模拟完成后，可在“我的决策”中比较打法。</p>';
+    const s=row.forced?(row.actual?'这一手正好出完。':'没有能压过当前牌面的组合。'):row.uncertain?'这手是否该用炸，取决于后面怎么争取牌权。':row.strong?'模拟中“'+describe(row.choice)+'”高 '+row.drop+' 个百分点。':'没有发现稳定且明显的胜率下降。';
+    return '<b>你的选择</b><p>'+s+'</p><button class="rpLink" data-my-step="'+i+'">查看我的决策 '+icon('right')+'</button>';
+  }
+  const legacy=!e.why,guess=legacy?R.oldChoice(r,i,f):null;
+  const w=e.why||guess.why;
+  const origin=legacy?'旧牌局 · 按现版推演':'实战记录 · '+diffs[w.level]+'策略';
+  const heading=legacy?'当时未记录理由，现版倾向'+describe(guess.m):w.title;
+  const compare=Array.isArray(w.compare)&&w.compare.length>1?
+    '<details class="rpScores"><summary>查看候选评分</summary>'+w.compare.map(([name,s],j)=>'<div><span>'+(j?'备选':'选择')+' · '+safeText(name)+'</span><b>'+safeText(s)+'</b></div>').join('')+'<small>策略分只用于比较这一步的候选，分高优先，不代表胜率。简单档有时随机选择。</small></details>':'';
+  return '<div class="rpWhyTitle"><b>'+safeText(heading)+'</b><small>'+origin+'</small></div><p>'+safeText(w.text)+'</p>'+compare;
+}
+function updateReplay(i){
+  const r=displayRecord.g,lo= -r.trade.length,hi=r.log.length-1;
+  replayIndex=i=Math.max(lo,Math.min(i,hi));
+  const f=R.frame(r,i),{p,trade,top,leader}=f,e=r.log[i];
+  const hands=replayAfter?R.frame(r,i,true).hands:f.hands;
+  const marked=trade?[trade.c]:replayAfter?[]:e.m?.cards||[];
+  const label=trade?'贡牌 '+(r.trade.length+i+1)+' / '+r.trade.length:'第 '+(i+1)+' / '+r.log.length+' 步';
+  $('rpIndex').textContent=label;
+  $('rpRange').value=i;$('rpRange').setAttribute('aria-valuetext',label);
+  $('rpPrev').disabled=i===lo;$('rpNext').disabled=i===hi;
+  const scene=trade?r.kind+' · 打 '+ranks[r.L]:'第 '+f.trick+' 轮 · '+(top?'接'+people[leader]+'的'+describe(top):'本轮领出');
+  const action=trade?trade.action+'给'+people[trade.to]:describe(e.m);
+  const cards=trade?[trade.c]:e.m?.cards;
+  $('rpAction').innerHTML='<div class="rpContext">'+scene+(top?smallCards(top.cards,r.L):'')+'</div>'+
+    '<div class="rpMove"><strong class="'+(p%2?'lose':'win')+'">'+people[p]+'</strong><b>'+action+'</b>'+(cards?smallCards(cards,r.L):'')+
+    (e?.wind!=null?'<small>'+people[e.wind]+'接风</small>':'')+'</div>';
+  $('rpWhy').innerHTML=replayReason(r,i,f);
+  $('rpHands').innerHTML=hands.map((h,q)=>'<div data-seat="'+q+'" class="rpSeat'+(p===q?' active':'')+'"><div><b class="'+(q%2?'lose':'win')+'">'+people[q]+'</b><small>'+h.length+' 张</small></div><div class="rpCards">'+(h.length?replayCards(h,r.L,marked):'<span class="rpOut">已出完 · '+placeName(r.order,q)+'</span>')+'</div></div>').join('');
+  $('rpBefore').setAttribute('aria-pressed',!replayAfter);
+  $('rpAfter').setAttribute('aria-pressed',replayAfter);
+}
+function openReplay(area,r){
+  area.innerHTML=`<div class="rpLayout">
+    <section class="rpInfo">
+      <div class="rpControls"><button id="rpPrev">${icon('right')}上一步</button><b id="rpIndex"></b><button id="rpNext">下一步${icon('right')}</button></div>
+      <input type="range" id="rpRange" aria-label="选择回放步骤" min="${-r.trade.length}" max="${r.log.length-1}" step="1">
+      <div class="rpSummary"><div id="rpAction" aria-live="polite"></div><div id="rpWhy"></div></div>
+    </section>
+    <section class="rpTable"><div class="rpToolbar"><b>四家手牌 · 打 ${ranks[r.L]}</b><div><button id="rpBefore">行动前</button><button id="rpAfter">行动后</button></div></div>
+    <div id="rpHands"></div><div class="rpLegend"><span>本步用牌</span><span>级牌</span><span>逢人配</span></div></section>
+  </div>`;
+  $('rpPrev').onclick=()=>updateReplay(replayIndex-1);
+  $('rpNext').onclick=()=>updateReplay(replayIndex+1);
+  $('rpRange').oninput=e=>updateReplay(+e.target.value);
+  $('rpBefore').onclick=()=>{replayAfter=false;updateReplay(replayIndex);};
+  $('rpAfter').onclick=()=>{replayAfter=true;updateReplay(replayIndex);};
+  updateReplay(replayIndex);
+}
+function changeReviewTab(tab,at){
+  if(!displayRecord||modalName!=='review')return;
+  if(at!==undefined){replayIndex=at;replayAfter=false;}
+  reviewTab=tab;reviewContent();
+  $('modal').scrollTop=0;
+  if(tab===0&&at!==undefined){
+    const row=$('reviewContent').querySelector('[data-row="'+at+'"]');
+    if(row){row.open=true;row.scrollIntoView({block:'start'});}
+  }
+  if(tab===1&&at!==undefined){
+    const row=$('reviewContent').querySelector('[data-replay="'+at+'"]');
+    if(row){row.classList.add('focused');row.scrollIntoView({block:'center'});}
+  }
+}
+document.addEventListener('keydown',e=>{
+  if(modalName!=='review'||reviewTab!==2||e.target.id==='rpRange'||e.altKey||e.ctrlKey||e.metaKey)return;
+  const n=e.key==='ArrowLeft'?-1:e.key==='ArrowRight'?1:0;
+  if(n){e.preventDefault();updateReplay(replayIndex+n);}
+});
+
 function reviewContent(){
   const rec=displayRecord, r=rec.g, area=$('reviewContent');
-  document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('on',+b.dataset.tab===reviewTab));
+  $('modal').classList.toggle('replaying',reviewTab===2);
+  document.querySelectorAll('[data-tab]').forEach(b=>{
+    b.classList.toggle('on',+b.dataset.tab===reviewTab);
+    b.setAttribute('aria-pressed',+b.dataset.tab===reviewTab);
+  });
+  if(reviewTab===2){openReplay(area,r);return;}
   if(reviewTab===1){area.innerHTML=historyHTML(r);return;}
-  if(!rec.rows){area.innerHTML='<div class="empty"><div class="spinner"></div><b id="progress">正在比较不同打法…</b><p>你可以先查看全部出牌。</p></div>';return;}
+  if(!rec.rows||rec.reviewVersion!==reviewVersion){area.innerHTML='<div class="empty"><div class="spinner"></div><b id="progress">正在比较不同打法…</b><p>你可以先查看全部出牌或四家回放。</p></div>';return;}
   const key=rec.rows.filter(x=>x.strong).sort((a,b)=>Number(b.goal==='我方头游')-Number(a.goal==='我方头游')||b.drop-a.drop);
-  const other=rec.rows.filter(x=>!x.strong);
-  const headline=key.length?'有 '+key.length+' 手值得重点复盘':'未发现胜率明显下降的出牌';
+  const debatable=rec.rows.filter(x=>x.uncertain);
+  const other=rec.rows.filter(x=>!x.strong&&!x.uncertain);
+  const headline=key.length?'有 '+key.length+' 手值得重点复盘':debatable.length?'有 '+debatable.length+' 手取决于后续打法':'模拟中没有发现明显下降的出牌';
   area.innerHTML=`<h3 class="reviewHeading">${headline}</h3>${key.length?'<p class="reviewLead">第 '+key[0].step+' 手，'+key[0].goal+'的模拟概率比建议打法低 '+key[0].drop+' 个百分点。</p>':''}
     <details class="method"><summary>胜率如何估算</summary><p>以我方拿头游为胜。头游已定后，分别看能否避免双下、保住前三或争取三游，指标会标在每一手旁边。</p>
     <p>只用你当时的手牌、已出牌、公开贡牌和剩余张数重新分配暗牌。先用 32 次模拟筛选备选，再用相同的 144 组新分牌比较实战和备选。胜率差指两种走法在同一决策点的差值。低至少 10 个百分点且超过约两倍配对标准误时标为明显下降。</p>
+    <p>遇到用炸与留炸的比较，会用同样的暗牌再推演一种重视保留牌权的打法。只有两种模拟都达到上述标准，且估计差距变化小于 15 个百分点时，才会标为重点。</p>
     <p>这是简化电脑策略的模拟估计，未根据对手过牌习惯推断暗牌，也未穷举所有打法。结果有抽样误差，只供练习参考。</p></details>
     ${key.map((x,i)=>reviewRow(x,r.L,i===0)).join('')}
-    ${key.length&&other.length?'<h3 class="reviewHeading">其他出牌</h3>':''}
-    ${other.map((x,i)=>reviewRow(x,r.L,!key.length&&i===other.findIndex(a=>!a.forced))).join('')}`;
+    ${key.length&&debatable.length?'<h3 class="reviewHeading">取决于后续打法 · '+debatable.length+' 手</h3>':''}
+    ${debatable.map((x,i)=>reviewRow(x,r.L,!key.length&&i===0)).join('')}
+    ${(key.length||debatable.length)&&other.length?'<h3 class="reviewHeading">其他出牌</h3>':''}
+    ${other.map((x,i)=>reviewRow(x,r.L,!key.length&&!debatable.length&&i===other.findIndex(a=>!a.forced))).join('')}`;
 }
 function resultLine(r){
   const {win,place,success,levels,reset}=r.result;
@@ -2317,7 +2710,7 @@ function resultLine(r){
   return info+additional;
 }
 function openReview(rec,fromList=false){
-  displayRecord=rec;reviewTab=0;
+  displayRecord=rec;reviewTab=0;replayIndex=0;replayAfter=false;
   const r=rec.g,live=g.phase==='end'&&rec.uid===g.uid;
   const blocked=!!r.tokens&&r.result.success&&Coins.blocked(account);
   const nextText=blocked?'进入练习模式':r.result.success?(r.tokens?'新开一局':'新开一场'):(r.tokens?'下一副':'下一局')+' · 打 '+ranks[Math.min(14,r.result.levels[r.result.win])];
@@ -2325,10 +2718,18 @@ function openReview(rec,fromList=false){
     <div class="resultBanner"><div><strong class="${r.result.win?'lose':'win'}">${team(r.result.win)}获胜</strong><span>${resultLine(r)}</span></div>
     <div class="places">${r.order.map(p=>'<span>'+placeName(r.order,p)+' <b>'+people[p]+'</b></span>').join('')}</div></div>
     ${r.tokens?.settlement?settlementView(r):''}
-    <div class="tabs"><button data-tab="0">我的决策</button><button data-tab="1">全部出牌 · ${r.log.length}</button></div>
+    <div class="tabs"><button data-tab="0">我的决策</button><button data-tab="1">全部出牌<span> · ${r.log.length}</span></button><button data-tab="2">${icon('play')}四家回放</button></div>
     <div id="reviewContent"></div>
     <div class="reviewBottom"><button id="reviewBack" class="secondary">${fromList?'返回列表':'回到牌桌'}</button>${live?'<button class="primary" id="next">'+nextText+icon('arrow')+'</button>':''}</div>`,true);
-  document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{reviewTab=+b.dataset.tab;reviewContent();});
+  document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{
+    const tab=+b.dataset.tab;
+    changeReviewTab(tab,tab===1&&reviewTab===2?replayIndex:undefined);
+  });
+  $('reviewContent').onclick=e=>{
+    const jump=e.target.closest('[data-replay]'),mine=e.target.closest('[data-my-step]');
+    if(jump)changeReviewTab(2,+jump.dataset.replay);
+    if(mine)changeReviewTab(0,+mine.dataset.myStep);
+  };
   $('reviewBack').onclick=()=>fromList?archive():hideDialog();
   if(live)$('next').onclick=()=>{
     if(blocked){switchGame();return;}
