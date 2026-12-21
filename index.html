@@ -909,93 +909,231 @@ function GuanDan() {
     }
     return {rest,outs,unplayed};
   }
-  function evaluate(v) {
-    const {hand:h,p,L,counts,top,leader,level}=v;
-    const all=moves(h,L);
-    const can=top?all.filter(m=>beats(m,top)):all;
-    const ally=p^2, next=(p+1)%4, other=(p+3)%4;
-    const threat=Math.min(counts[next]||99,counts[other]||99);
-    const helping=leader===ally;
-    const stats=tallies(h), memoryMap=level?memory(v):null;
-    const flushSet=new Set(), parts=new Set();
-    for(const a of all)if(a.t==='flush'||a.t==='run'||a.t==='pairs'||a.t==='plate'){
-      for(const c of a.cards)(a.t==='flush'?flushSet:parts).add(c);
-    }
-    const end=h.length<=11;
-    // In the endgame a full-memory seat can prove that even the entire
-    // unseen pool contains no reply, without learning who holds which cards.
-    let replies=null;
-    if(level===2 && (end||threat<=5)){
-      const pool=Array.from(memoryMap.unplayed).filter(c=>!v.known.some(e=>e.to===ally&&e.c===c));
-      const maxEnemy=Math.max(counts[next],counts[other]);
-      replies=moves(pool,L).filter(m=>m.cards.length<=maxEnemy);
-    }
-    const options=[];
-    const distinct=new Set();
-    for(const m of can) {
-      const n=m.cards.length,b=m.b,x=m.v;
-      const id=m.cards.join(',')+'|'+m.t;
-      if(distinct.has(id))continue;
-      distinct.add(id);
+  // Beginner policy relies on immediate shapes and the current table only.
+  function easyOptions(v){
+    const {hand:h,L,p,counts,top,leader}=v;
+    const ally=p^2,stats=tallies(h);
+    const threat=Math.min(counts[(p+1)%4]||99,counts[(p+3)%4]||99);
+    const all=moves(h,L),options=[];
+    const flush=new Set(all.filter(m=>m.t==='flush').flatMap(m=>m.cards));
+    for(const m of all){
+      if(top&&!beats(m,top))continue;
+      const n=m.cards.length;
       if(n===h.length){options.push({m,score:10000});continue;}
+      let score=n*2.2-m.v*.51;
+      if(top)score+=4-m.v*.25;
+      if(m.b)score-=(top?22:19)+m.b*1.6;
       const usage=tallies(m.cards);
-      let harm=0, w=0;
       for(let r=2;r<=16;r++)if(usage[r]){
-        const t=stats[r], k=usage[r];
-        if(k<t)harm+=t>=4?29:t===3?6.6:4.8;
-        if(r>=15)harm+=k*(end?1:3.5);
-        if(m.t==='full'&&m.extra===r)harm+=power(r,L)*.27;
+        if(usage[r]<stats[r])score-=stats[r]>=4?29:stats[r]===3?6.6:4.8;
+        if(r>=15)score-=usage[r]*(h.length<=11?1:3.5);
+        if(m.t==='full'&&m.extra===r)score-=power(r,L)*.27;
       }
       for(const c of m.cards){
-        if(wild(c,L))w++;
-        if(m.t!=='flush' && flushSet.has(c) && !wild(c,L))harm+=level?8:3;
-        if(parts.has(c)&&n<3)harm+=level?1.6:0;
-        if(rank(c)===L && !wild(c,L) && ['pairs','plate','run'].includes(m.t))harm+=2.4;
-      }
-      harm+=w*(end?3:9);
-      let score=n*2.2-x*.51-harm;
-      if(top)score+=4-x*.25;
-      if(b)score-=(top?22:19)+b*1.6;
-      if(level) {
-        const cnt=m.t==='full'?3:n;
-        const outs=cnt<=3?memoryMap.outs[x][cnt]:null;
-        const locked=replies && !replies.some(a=>beats(a,m));
-        const control=locked || (outs!==null&&outs<.05);
-        if(locked&&!helping)score+=end?8:2;
-        if(replies && !top && n===threat && replies.some(a=>a.cards.length===threat&&beats(a,m)))score-=13;
-        if(!top){
-          if(n===threat) score-=threat<4?(control?1:14):threat<=6?4:0;
-          if(counts[ally]===n && n<=5 && x<=11)score+=11;
-          if(n===1 && stats[m.r]===1 && x<=11)score+=1.6;
-          if(control && cnt<=3)score+=end?6:-2;
-          if(level===2&&n<=3&&memoryMap.rest[m.r]===0&&counts[ally]!==n)score+=1;
-        }else{
-          if(control) score+=threat<=5?11:end?4:-1;
-          if(threat<=4&&!helping)score+=(x*.44)+(b?11:0);
-          if(counts[next]===n && !helping)score+=x*.56;
-          if(level===2&&outs!==null&&(end||threat<=6))score+=5/(1+outs);
-          if(level===2 && b && v.missed.includes(next) && v.missed.includes(other))score-=5;
-        }
-        if(end||level===2&&h.length<=14) {
-          const remain=without(h,m);
-          if(remain.length<=10&&choices(remain,L).length){
-            score+=35+(locked?49:control||b?22:0)+x*.75;
-            if(helping && counts[ally]===0)score-=45;
-          }
-          if(level===2 && remain.length<=8 && remain.length>1){
-            const a=tallies(remain);
-            score-=a.filter(t=>t===1).length*1.2;
-          }
-        }
+        if(wild(c,L))score-=h.length<=11?3:9;
+        else if(m.t!=='flush'&&flush.has(c))score-=3;
+        if(rank(c)===L&&!wild(c,L)&&['pairs','plate','run'].includes(m.t))score-=2.4;
       }
       options.push({m,score});
     }
+    if(top)options.push({m:null,score:leader===ally?4:threat<=3?-20:threat<=6?-16:h.length<=6?-14:-8});
+    return options.sort((a,b)=>b.score-a.score);
+  }
+  // Compare whole hands, not the length of the current play. The bit mask refers
+  // only to this player's 27 physical cards, including both copies of a face.
+  function handPlan(h,L,all) {
+    const bit=[],ranksInHand=[],full=(1<<h.length)-1;
+    const rankMasks=new Int32Array(17);
+    let wildMask=0;
+    for(let i=0;i<h.length;i++){
+      const c=h[i],r=rank(c);
+      bit[c]=1<<i;
+      if(!rankMasks[r])ranksInHand.push(r);
+      rankMasks[r]|=bit[c];
+      if(wild(c,L))wildMask|=bit[c];
+    }
+    const maskOf=m=>{let mask=0;for(const c of m.cards)mask|=bit[c];return mask;};
+    const count=bits=>{let n=0;while(bits){bits&=bits-1;n++;}return n;};
+    const jokerMask=rankMasks[15]|rankMasks[16];
+    const fourKings=count(jokerMask)===4;
+    // A small loose group usually costs a lead. A high pair is easier to
+    // recover with, and a bomb is a reserve for taking the lead back.
+    function price(n,x){
+      if(n>=4)return -3-(n-4)*1.7-x*.09;
+      const control=x===18?8.5:x===17?7:x===16?5.7:x===14?3.4:x===13?1.8:x===12?1:0;
+      return 11.4-(n-1)*1.2-control;
+    }
+    const prices=Array.from({length:17},(_,r)=>Array.from({length:9},(_,n)=>price(n,power(r,L))));
+    // For the remaining equal ranks, pair the cheapest kickers with triples.
+    function plain(mask){
+      let value=0,triples=0;
+      if(fourKings&&(mask&jokerMask)===jokerMask){mask^=jokerMask;value-=11;}
+      const pairs=[];
+      for(const r of ranksInHand){
+        const bits=mask&rankMasks[r];if(!bits)continue;
+        const n=count(bits),cost=prices[r][n];
+        value+=cost;
+        if(n===3)triples++;
+        if(n===2)pairs.push(cost);
+      }
+      if(triples&&pairs.length){
+        pairs.sort((a,b)=>b-a);
+        for(let i=0;i<triples&&i<pairs.length;i++)value-=Math.max(0,pairs[i]-1.3);
+      }
+      return value;
+    }
+    // Try disjoint runs, straight flushes, plates, pair runs and wild-card
+    // combinations. Ordinary sets are already covered by plain().
+    const combinations=[],unique=new Set();
+    for(const m of all){
+      if(m.cards.length<2||m.t==='kings')continue;
+      const mask=maskOf(m);
+      const sequence=['run','pairs','plate','flush'].includes(m.t);
+      if(!sequence&&(!(mask&wildMask)||m.r===L&&m.t!=='full'))continue;
+      const cost=m.b?(m.t==='flush'?-7:price(m.b,m.v)):m.t==='full'?price(3,m.v)+1.3:sequence?7.4-m.v*.23:price(m.cards.length,m.v);
+      const id=mask+'|'+cost;
+      if(unique.has(id))continue;
+      unique.add(id);combinations.push({mask,cost});
+    }
+    combinations.sort((a,b)=>a.cost-b.cost);
+    const memo=new Map([[0,0]]);
+    function cost(mask){
+      const cached=memo.get(mask);
+      if(cached!==undefined)return cached;
+      let best=plain(mask);
+      // Bound the search for unusually many overlapping wildcard choices.
+      if(memo.size<1400){
+        for(const part of combinations){
+          if((part.mask&mask)!==part.mask)continue;
+          const trial=part.cost+cost(mask^part.mask);
+          if(trial<best)best=trial;
+        }
+      }
+      memo.set(mask,best);return best;
+    }
+    const initial=cost(full);
+    return {gain:m=>initial-cost(full^maskOf(m)),fourKings};
+  }
+
+  function evaluate(v) {
+    const {hand:h,p,L,counts,top,leader,level}=v;
+    if(!level)return easyOptions(v);
+    let all=moves(h,L);
+    // When equal ranks are interchangeable, spend the copy outside a flush.
+    const protectedSuit=new Set(),inRun=new Set();
+    for(const m of all)if(m.t==='flush'||m.t==='run'){
+      for(const c of m.cards){
+        inRun.add(rank(c));
+        if(m.t==='flush'&&!wild(c,L))protectedSuit.add(c);
+      }
+    }
+    if(protectedSuit.size&&p!==0){
+      const order=h.slice().sort((a,b)=>Number(protectedSuit.has(a))-Number(protectedSuit.has(b)));
+      all=moves(order,L);
+    }
+    const can=top?all.filter(m=>beats(m,top)):all;
+    if(!can.length)return [{m:null,score:0}];
+    const ally=p^2, next=(p+1)%4,other=(p+3)%4,helping=leader===ally;
+    const threat=Math.min(counts[next]||99,counts[other]||99);
+    const danger=top&&!helping&&(counts[leader]||counts[leader^2]||99);
+    const urgent=danger&&danger<=2;
+    const behind=h.length>=15&&h.length-threat>=5;
+    const singleRound=top?.t==='one';
+    const partnerLow=helping&&singleRound&&top.v<=10&&counts[ally]>=10&&
+      counts[ally]<=h.length&&counts[next]>2;
+    const risk=n=>counts[next]===n||counts[other]===n;
+    const stats=tallies(h),plan=handPlan(h,L,all),mem=memory(v);
+    let replies=null;
+    if(level===2&&(h.length<=12||threat<=5)){
+      const pool=Array.from(mem.unplayed).filter(c=>!v.known.some(e=>e.to===ally&&e.c===c));
+      const maxEnemy=Math.max(counts[next],counts[other]);
+      replies=moves(pool,L).filter(m=>m.cards.length<=maxEnemy);
+    }
+    const options=[],distinct=new Set();
+    for(const m of can){
+      const n=m.cards.length,b=m.b,x=m.v;
+      const id=m.cards.join(',')+'|'+m.t+'|'+m.r;
+      if(distinct.has(id))continue;
+      distinct.add(id);
+      if(n===h.length){options.push({m,score:10000-b});continue;}
+      const left=h.length-n;
+      const closing=left<=10&&choices(without(h,m),L).length>0;
+      const usage=tallies(m.cards);
+      let broken=0,smallSplit=0,jokers=0,w=0;
+      for(let r=2;r<=16;r++){
+        const k=usage[r];if(!k)continue;
+        if(r>14)jokers+=k;
+        if(k<stats[r]){
+          if(stats[r]>=4)broken++;
+          else if(n<=3)smallSplit+=stats[r]===2?1:1.5;
+        }
+      }
+      for(const c of m.cards)if(wild(c,L))w++;
+      if(plan.fourKings&&jokers&&m.t!=='kings')broken++;
+      const size=m.t==='full'?3:n;
+      const outs=size<=3?mem.outs[x][size]:null;
+      const locked=replies&&!replies.some(a=>beats(a,m));
+      const control=locked||outs!==null&&outs<.05;
+      const high=b||control||size<=3&&x>=16;
+      const gain=plan.gain(m);
+      let score=gain+n*.92-x*.38;
+      if(!closing){
+        score-=broken*26+smallSplit*3.3+w*4;
+        if(m.t==='full')score-=power(m.extra,L)*.24+jokers*3;
+      }
+      if(b)score-=9+b*.85;
+      if(!top){
+        // Lead into the partner's short suit; don't feed either opponent.
+        if(n===counts[ally]&&n<=3&&!b&&x<=11&&!risk(n))score+=n<=2?19:7;
+        if(!b&&risk(n)&&n<=6&&!control)score-=n<=2?52:n===3?12:5;
+        if(n===1&&stats[m.r]===1&&x<=11)score+=1.8;
+        if(level===2&&n<=3&&mem.rest[m.r]===0&&counts[ally]!==n)score+=1;
+      }else{
+        // A clean overcall is usually preferable to giving the lead away.
+        score+=2.7;
+        if(!b&&!broken&&!smallSplit&&!w&&n<=3&&x<=14&&gain>0)score+=2;
+        if(!helping&&threat<=5&&high)score+=6;
+        if(!b&&counts[next]===n&&n<=3&&!control)score+=x*.83-7;
+        if(urgent&&!b)score+=4;
+        if(level===2&&b&&v.missed.includes(next)&&v.missed.includes(other))score-=4;
+        if(singleRound&&m.t==='one'&&!broken&&!w&&!closing){
+          const ordinary=x<=14, intact=stats[m.r]===1;
+          // A single can belong to several *possible* runs while only one
+          // matters in the best partition. Use the change in cost, not their union.
+          if(!helping){
+            if(intact&&ordinary){
+              score+=behind?14:8;
+              if(!inRun.has(m.r))score=Math.max(score,12-.4*x);
+            }else if(intact&&x===16)score+=behind?8:5;
+            else if(ordinary&&stats[m.r]===2&&x<=13&&top.v<=11&&gain>=-2){
+              // With many cards left, an otherwise idle pair can be split if
+              // the spare copy still fits the hand and no cheap singleton wins.
+              if(behind||h.length>=21)score+=9;
+            }
+            if(stats[m.r]>=3&&!urgent)score-=5;
+            if(x>=17&&!urgent&&top.v<=12&&h.length>10)score-=5;
+          }else if(partnerLow&&intact&&x<=13&&(gain>=1||!inRun.has(m.r))){
+            // Both partners can shed small singles. Leave a high lead or a
+            // partner about to finish alone.
+            score=Math.max(47,score+48);
+          }
+        }
+      }
+      // Two plays left: take control first, then go out with the entire rest.
+      if(closing){
+        score+=23+(locked?55:b?38:control?32:x*.88);
+        if(b)score-=b*.75;
+      }
+      if(helping&&counts[ally]===0)score-=120;
+      options.push({m,score});
+    }
     if(top){
-      let score=-8;
-      if(helping)score=level?(counts[ally]===0?120:counts[ally]<=4||isBomb(top)||top.v>=12?40:12):4;
-      else if(threat<=3)score=level?-51:-20;
-      else if(threat<=6)score=-16;
-      else if(h.length<=6)score=-14;
+      let score=0;
+      if(helping)score=counts[ally]<=4||top.b||top.v>=12?96:46;
+      else if(urgent)score=-100;
+      else if(danger<=4)score=-22;
+      else if(danger<=6||h.length<=5)score=-10;
+      else if(singleRound&&top.v<=11)score=behind?-4:h.length>=16?-2:0;
       options.push({m:null,score});
     }
     return options.sort((a,b)=>b.score-a.score);
@@ -1012,7 +1150,6 @@ function GuanDan() {
   return {deck,ranks,suits,rank,suit,types,people,face,levelName,wild,power,val,cardOrder,shuffle,seeded,tallies,without,isBomb,beats,move,describe,moves,choices,levelResult,giving,returning,deal,prepareTrade,tradeOptions,tradeCard,tradeBot,nextPlayer,act,nextDeal,skill,view,memory,evaluate,bot};
 }
 if(typeof module!=='undefined')module.exports=GuanDan();
-
 </script>
 <script>'use strict';
 function GuandanReview(G) {
@@ -1791,8 +1928,8 @@ $('modal').addEventListener('cancel',e=>{e.preventDefault();hideDialog();});
 $('modal').addEventListener('click',e=>{if(e.target===$('modal'))hideDialog();});
 const descriptions=[
   '三位电脑只看自己的手牌、当前牌面和剩余张数，不记之前出过的牌，偶尔选择次优打法。',
-  '三位电脑记住已经打出的王、级牌、A 和 K，结合队友牌权与手牌结构选择打法。',
-  '上家和下家记住所有公开出牌及贡牌，估计外面还有哪些牌能压住自己。队友只记关键大牌。'
+  '三位电脑记住打出的王、级牌、A 和 K。跟牌前会比较剩余手牌的组合，能走散张就优先走，队友快出完时会让牌。',
+  '上家和下家记住所有公开出牌及贡牌，残局会判断还有哪些牌能压住自己。队友沿用中等策略，只记关键大牌。'
 ];
 function chooseDifficulty(){
   openDialog('difficulty','选择难度',`<p class="intro">调整后从下一手生效，保留本局进度。所有电脑都看不到别人的暗牌。</p><div class="choose">${diffs.map((d,i)=>`<button data-diff="${i}" class="${prefs.difficulty===i?'on':''}"><span><b>${d}</b><small>${descriptions[i]}</small></span>${icon(prefs.difficulty===i?'check':'right')}</button>`).join('')}</div>`);
